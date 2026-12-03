@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serviam: Plano de Vida</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Plano de vida, Santo Terço guiado, leituras da Missa e a Bíblia completa numa só aplicação. Funciona sem Internet, sem conta e sem anúncios. Para iPhone e Android.">
+<meta property="og:title" content="Serviam: Plano de Vida">
+<meta property="og:description" content="Toda a sua vida de oração no bolso. Normas, Terço guiado, liturgia do dia e Sagrada Escritura. Sem Internet, sem conta e sem anúncios.">
+<meta property="og:image" content="https://arthurlds.github.io/serviam-app/img/icon-play-512.png">
+<meta property="og:url" content="https://arthurlds.github.io/serviam-app/pt-pt/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F6F2EB">
+<link rel="icon" href="../img/icon-play-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap">
+<link rel="canonical" href="https://arthurlds.github.io/serviam-app/pt-pt/">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurlds.github.io/serviam-app/pt-br/">
+<link rel="alternate" hreflang="pt-PT" href="https://arthurlds.github.io/serviam-app/pt-pt/">
+<link rel="alternate" hreflang="en" href="https://arthurlds.github.io/serviam-app/">
+<link rel="alternate" hreflang="es" href="https://arthurlds.github.io/serviam-app/es/">
+<link rel="alternate" hreflang="it" href="https://arthurlds.github.io/serviam-app/it/">
+<link rel="alternate" hreflang="la" href="https://arthurlds.github.io/serviam-app/la/">
+<link rel="alternate" hreflang="sv" href="https://arthurlds.github.io/serviam-app/sv/">
+<link rel="alternate" hreflang="x-default" href="https://arthurlds.github.io/serviam-app/">
+<style>
+/* Layout: a book's rhythm. Garamond chapters, a calm cream page, the app's own screens
+   rebuilt in HTML as the illustrations. One bold moment: the donkey, huge, in the hero. */
+:root{
+  --bg:#F6F2EB;          /* Papel: the app's cream */
+  --surface:#FFFFFF;     /* the card */
+  --ink:#0E2238;         /* the donkey's navy */
+  --ink-2:#57524A;       /* warm secondary ink */
+  --ink-3:#8C8478;
+  --accent:#1E4C80;      /* the app's accent */
+  --accent-soft:#E6EDF6;
+  --rule:#E7E0D4;
+  --rubric:#A3262A;      /* the missal red */
+  --gold:#B08D4A;
+  --band:#0E2238;        /* the dark band: same in both themes */
+  --band-ink:#F3EDE2;
+  --band-ink-2:#A9B6C6;
+  --shadow:0 1px 2px rgba(14,34,56,.06),0 8px 28px -10px rgba(14,34,56,.18);
+  --phone-shadow:0 2px 6px rgba(14,34,56,.08),0 40px 80px -30px rgba(14,34,56,.45);
+  --serif:"EB Garamond",Garamond,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --max:1160px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12181F;--surface:#1E252D;--ink:#E9EBED;--ink-2:#B3BBC5;--ink-3:#7F8995;
+  --accent:#86ABD7;--accent-soft:#1D2D41;--rule:#2A323C;--rubric:#E07A70;--gold:#C9A866;
+  --band:#0A1928;--band-ink:#EDE6DA;--band-ink-2:#93A3B6;
+  --shadow:0 0 0 1px #2A323C,0 12px 30px -12px rgba(0,0,0,.6);
+  --phone-shadow:0 0 0 1px #2A323C,0 40px 80px -30px rgba(0,0,0,.8);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181F;--surface:#1E252D;--ink:#E9EBED;--ink-2:#B3BBC5;--ink-3:#7F8995;
+  --accent:#86ABD7;--accent-soft:#1D2D41;--rule:#2A323C;--rubric:#E07A70;--gold:#C9A866;
+  --band:#0A1928;--band-ink:#EDE6DA;--band-ink-2:#93A3B6;
+  --shadow:0 0 0 1px #2A323C,0 12px 30px -12px rgba(0,0,0,.6);
+  --phone-shadow:0 0 0 1px #2A323C,0 40px 80px -30px rgba(0,0,0,.8);
+  color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink-2);max-width:56ch}
+
+/* ---------- header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 var(--serif);letter-spacing:.01em}
+.donkey{background:var(--ink);-webkit-mask:url(../img/burro.png) center/contain no-repeat;mask:url(../img/burro.png) center/contain no-repeat}
+.brand .donkey{width:18px;height:27px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-size:14px;color:var(--ink-2);font-weight:500}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px/1 var(--sans);padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--bg);transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+@media (max-width:820px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* ---------- store badges ---------- */
+/* The stores' own badge grammar: black, hairline #A6A6A6 border, logo + two lines, left
+   aligned. Both badges share one height and one width so they read as a pair. */
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.store{--h:54px;display:inline-flex;align-items:center;gap:10px;height:var(--h);width:184px;padding:0 16px 0 14px;border-radius:11px;background:#000;color:#fff;text-decoration:none;border:1px solid #A6A6A6;transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s,border-color .18s}
+.store:hover{transform:translateY(-2px);border-color:#C8C8C8;box-shadow:0 14px 28px -14px rgba(0,0,0,.55)}
+.store:active{transform:translateY(0) scale(.98)}
+.store svg{flex:none;display:block}
+.store span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.store small{font:500 11px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",var(--sans);letter-spacing:.01em;color:#fff}
+.store b{font:600 22px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.store.gp small{font:500 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.store.gp b{font:500 21px/1.05 "Google Sans","Product Sans",var(--sans);letter-spacing:-.01em}
+.stores-note{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.qr{display:none}
+@media (min-width:1024px) and (pointer:fine){
+  .qr.ready{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2);max-width:420px}
+  .qr .code{width:84px;height:84px;padding:6px;border-radius:12px;background:#fff;border:1px solid var(--rule);flex:none}
+  .qr .code svg{width:100%;height:100%;display:block}
+  .qr b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--ink-2)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-block:56px 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px);line-height:.98;letter-spacing:-.025em;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{margin-bottom:32px}
+.hero-art{position:relative;display:flex;justify-content:center;min-height:620px}
+.hero-donkey{position:absolute;width:min(520px,95%);aspect-ratio:531/801;right:-6%;top:-4%;opacity:.07}
+.hero-art .phone{position:relative;z-index:2;width:320px;transform:rotate(-2deg);animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.float{position:absolute;z-index:3;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:13px;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.float b{display:block;font-weight:600;font-size:13px}
+.float span{color:var(--ink-3);font-size:12px}
+.float .tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.f1{left:-2%;top:22%;animation-delay:.25s}
+.f2{right:-4%;bottom:16%;animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1}}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{min-height:0;padding-top:20px}
+  .f1{left:0}.f2{right:0}
+}
+@media (max-width:520px){.float{display:none}.store{--h:52px;width:auto;flex:1 1 0;min-width:0;padding:0 10px}.store b{font-size:19px}.store.gp b{font-size:18px}}
+@media (max-width:340px){.stores{flex-direction:column}.store{flex:none;width:100%;justify-content:center}}
+
+/* ---------- phone frame around real screenshots ---------- */
+.phone{width:300px;max-width:100%;aspect-ratio:393/852;border-radius:48px;padding:9px;background:#0C0F13;box-shadow:var(--phone-shadow);flex:none}
+.screen{position:relative;height:100%;border-radius:40px;overflow:hidden;background:#F6F2EB;color:#0E2238}
+.screen.dark{background:#161D26;color:#E9EBED}
+.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.island{position:absolute;top:2.1%;left:50%;transform:translateX(-50%);width:32%;height:3.6%;border-radius:20px;background:#000}
+.sbar{position:absolute;inset:0 0 auto;height:6.2%;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 12%;font:600 12.5px/1 var(--sans);letter-spacing:-.01em}
+.sicons{display:block;width:64px;height:auto}
+.art.pair{min-height:640px;align-items:center}
+.art.pair .phone.back{position:absolute;transform:translate(-34%,-4%) rotate(-5deg) scale(.88);opacity:.96}
+.art.pair .phone.front{transform:translate(18%,4%) rotate(2deg)}
+.chapter .art:has(.painting)::before{display:none}
+.painting{margin:0;position:relative;z-index:1;max-width:460px;width:100%}
+.painting img{width:100%;height:auto;aspect-ratio:1100/880;object-fit:cover;border-radius:18px;box-shadow:var(--phone-shadow)}
+.painting figcaption{margin-top:16px;font-size:14px;color:var(--ink-3)}
+.painting figcaption span{display:block;font:500 22px/1.2 var(--serif);color:var(--ink);margin-bottom:2px}
+@media (max-width:900px){.art.pair{min-height:600px}.art.pair .phone.back{transform:translate(-26%,-3%) rotate(-5deg) scale(.82)}.art.pair .phone.front{transform:translate(14%,4%) rotate(2deg)}}
+@media (max-width:460px){.phone{width:260px}.art.pair{min-height:540px}.art.pair .phone.back{display:none}.art.pair .phone.front{transform:none}}
+
+/* ---------- numbers ---------- */
+.numbers{padding-block:28px 64px}
+.numbers .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-block:1px solid var(--rule)}
+.num{padding:26px 18px;text-align:left;border-left:1px solid var(--rule)}
+.num:first-child{border-left:0;padding-left:0}
+.num b{display:block;font:500 clamp(36px,4vw,52px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.num span{display:block;margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.35}
+@media (max-width:860px){.numbers .wrap{grid-template-columns:repeat(2,1fr)}.num{border-left:0;border-top:1px solid var(--rule);padding-left:0}.num:nth-child(-n+2){border-top:0}.num:last-child{grid-column:1/-1}}
+
+/* ---------- story ---------- */
+.story{padding-block:40px 96px}
+.story .wrap{display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:center}
+.story .donkey{width:150px;aspect-ratio:531/801;justify-self:center}
+.story blockquote{margin:0;font:400 clamp(26px,3.2vw,40px)/1.22 var(--serif);letter-spacing:-.01em;text-wrap:pretty}
+.story blockquote em{color:var(--accent)}
+.story p{margin-top:20px;color:var(--ink-2);max-width:62ch}
+@media (max-width:760px){.story .wrap{grid-template-columns:1fr;gap:28px}.story .donkey{width:96px;justify-self:start}}
+
+/* ---------- chapters ---------- */
+.chapter{padding-block:88px;border-top:1px solid var(--rule)}
+.chapter .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.chapter.flip .copy{order:2}
+.chapter .copy{min-width:0}
+.chapter h2{font-size:clamp(36px,4.4vw,56px);line-height:1.02;margin:16px 0 20px}
+.chapter .art{display:flex;justify-content:center;position:relative}
+.chapter .art::before{content:"";position:absolute;inset:8% 6%;border-radius:40px;background:var(--accent-soft);z-index:0}
+.chapter .art .phone{position:relative;z-index:1}
+.points{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}
+.points li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.points svg{color:var(--accent);margin-top:2px}
+.points b{display:block;font-weight:600;margin-bottom:2px}
+.points span{color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.chapter{padding-block:64px}.chapter .wrap{grid-template-columns:1fr;gap:44px}.chapter.flip .copy{order:0}}
+
+/* ---------- bento ---------- */
+.more{padding-block:96px;border-top:1px solid var(--rule)}
+.more-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.more-head h2{font-size:clamp(34px,4vw,52px);line-height:1.04;max-width:16ch;margin-top:14px}
+.more-head .lede{max-width:42ch}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cell{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden;position:relative}
+.cell h3{font-size:24px;line-height:1.1}
+.cell p{color:var(--ink-2);font-size:15px}
+.cell .ic{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:6px}
+.span2{grid-column:span 2}
+.cell.via{flex-direction:row;gap:22px;align-items:center}
+.cell.via img{width:132px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;flex:none}
+.cell.via .credit{font-size:12px;color:var(--ink-3)}
+.di{margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:999px;padding:8px 16px 8px 10px;font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums}
+.di i{width:22px;height:22px;border-radius:50%;background:#F5A623;display:grid;place-items:center}
+.di small{opacity:.6;font-weight:500}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.langs span{font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2)}
+@media (max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.bento{grid-template-columns:1fr}.span2{grid-column:auto}.cell.via{flex-direction:column;align-items:flex-start}.cell.via img{width:100%;max-width:220px}}
+
+/* ---------- visita a distância: a night band, the camera's world ---------- */
+.visit{position:relative;overflow:hidden;padding-block:104px 96px;background:radial-gradient(120% 80% at 78% 30%,#1C3556 0%,#0B1626 55%,#070E19 100%);color:#F3EDE2}
+.visit::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,184,74,.35),transparent)}
+.visit .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;position:relative;z-index:1}
+.visit .eyebrow{color:#E6B84A;display:inline-flex;align-items:center;gap:10px}
+.visit .new{font:700 10.5px/1 var(--sans);letter-spacing:.1em;padding:5px 8px;border-radius:999px;background:#E6B84A;color:#14110A}
+.visit h2{font-size:clamp(40px,5.4vw,72px);line-height:.98;letter-spacing:-.025em;margin:18px 0 22px}
+.visit h2 span,.visit h2 em{display:block}
+.visit h2 em{font-style:italic;color:#F2CF73;white-space:nowrap}
+.visit .lede{color:#B6C2D1;max-width:52ch}
+.visit .lede strong{color:#F3EDE2;font-weight:600}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:10px;max-width:520px;counter-reset:step}
+.steps li{display:grid;grid-template-columns:28px 1fr;column-gap:16px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);counter-increment:step}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;grid-row:span 2;font:600 13px/1 var(--sans);color:#14110A;background:linear-gradient(180deg,#FFF1C1,#E6B84A)}
+.steps b{display:block;font:500 21px/1.15 var(--serif);margin-bottom:4px;color:#F3EDE2}
+.steps span{display:block;font-size:14px;line-height:1.45;color:#9FAEC1}
+.visit .fine{margin-top:22px;font-size:13.5px;color:#7F8FA4;display:flex;gap:8px;align-items:flex-start}
+.visit .fine svg{flex:none;margin-top:2px;color:#E6B84A}
+.visit-art{position:relative;display:flex;justify-content:center}
+.visit-art::before{content:"";position:absolute;width:520px;height:520px;max-width:120%;left:50%;top:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(230,184,74,.22),rgba(230,184,74,0) 62%);pointer-events:none}
+.visit .phone{position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -30px rgba(0,0,0,.85)}
+@media (max-width:900px){.visit{padding-block:72px}.visit .wrap{grid-template-columns:1fr;gap:48px}}
+
+/* the camera screen, drawn: dusk sky, the street, the tabernacle in gold, the app's panel */
+.cam{position:relative;height:100%;border-radius:40px;overflow:hidden;background:#0C1522;container-type:inline-size;color:#fff}
+.cam .world{position:absolute;inset:0;width:100%;height:100%}
+.cam .pan{transform-box:view-box}
+.cam .reticle{position:absolute;left:50%;top:39%;width:15cqw;height:15cqw;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+.cam .reticle::before,.cam .reticle::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
+.cam .reticle::before{left:50%;top:-6cqw;width:1.5px;height:4cqw;transform:translateX(-50%)}
+.cam .reticle::after{left:50%;bottom:-6cqw;width:1.5px;height:4cqw;transform:translateX(-50%)}
+.cam .ring{position:absolute;left:50%;top:39.5%;width:26cqw;height:26cqw;transform:translate(-50%,-50%) scale(1);border-radius:50%;border:2px solid #F2CF73;opacity:0}
+.cam .back{position:absolute;left:5cqw;top:14cqw;width:10cqw;height:10cqw;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22)}
+.cam .back svg{width:4.6cqw;height:4.6cqw}
+.cam .chip{position:absolute;right:5cqw;top:15cqw;padding:2.2cqw 3.4cqw;border-radius:999px;font:600 3.3cqw/1 var(--sans);background:rgba(10,18,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);display:flex;gap:1.6cqw;align-items:center}
+.cam .chip i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#7BE495;box-shadow:0 0 0 .8cqw rgba(123,228,149,.2)}
+.cam .panel{position:absolute;left:3.5cqw;right:3.5cqw;bottom:3.5cqw;padding:4.6cqw 4.6cqw 4.6cqw;border-radius:7cqw;background:#F6F2EB;color:#0E2238;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cam .state{display:flex;align-items:center;gap:1.8cqw;font:600 3.1cqw/1 var(--sans);letter-spacing:.02em;color:#1E4C80}
+.cam .state i{width:2cqw;height:2cqw;border-radius:50%;background:#E6B84A;box-shadow:0 0 0 .9cqw rgba(230,184,74,.25)}
+.cam .row{display:flex;align-items:center;gap:2.4cqw;margin-top:2.6cqw}
+.cam .row .nm{flex:1;min-width:0}
+.cam .row b{display:block;font:500 5.6cqw/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam .row small{display:block;margin-top:1cqw;font:500 3.2cqw/1.2 var(--sans);color:#6B655C}
+.cam .arrow{width:8.6cqw;height:8.6cqw;border-radius:50%;display:grid;place-items:center;border:1px solid #E1D9CC;color:#0E2238;flex:none}
+.cam .arrow svg{width:3.6cqw;height:3.6cqw}
+.cam .go{margin-top:4cqw;height:12.4cqw;border-radius:999px;background:#1E4C80;color:#fff;display:flex;align-items:center;justify-content:center;gap:2cqw;font:600 4.1cqw/1 var(--sans)}
+.cam .go svg{width:4.4cqw;height:4.4cqw}
+/* the one-time story: the view swings in, settles on the gold, the phone "vibrates", the button rises */
+.visit.armed:not(.play) .cam .pan{transform:translateX(-150px)}
+.visit.armed:not(.play) .cam .state,.visit.armed:not(.play) .cam .go{opacity:0}
+.visit.play .cam .pan{animation:swing 2.6s cubic-bezier(.3,.6,.2,1) both}
+.visit.play .cam .ring{animation:haptic 1.1s ease-out 2.5s 2 both}
+.visit.play .cam .state,.visit.play .cam .go{animation:arrive .6s cubic-bezier(.2,.7,.2,1) 2.5s both}
+.visit .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 2.8s ease-in-out infinite}
+.visit .halo{transform-box:fill-box;transform-origin:center;animation:breathe 4s ease-in-out infinite}
+@keyframes swing{0%{transform:translateX(-150px)}55%{transform:translateX(14px)}100%{transform:none}}
+@keyframes haptic{0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes flicker{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.06)}60%{transform:scale(1.05,.95)}}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+
+/* ---------- privacy band ---------- */
+.band{background:var(--band);color:var(--band-ink);padding-block:96px;position:relative;overflow:hidden}
+.band .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.band .eyebrow{color:var(--gold)}
+.band h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02;margin:16px 0 20px}
+.band .lede{color:var(--band-ink-2)}
+.locks{display:grid;gap:14px}
+.lock{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.lock .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,168,102,.14);color:var(--gold)}
+.lock b{display:block;font-weight:600}
+.lock span{color:var(--band-ink-2);font-size:15px}
+.band .donkey{position:absolute;right:-60px;bottom:-80px;width:360px;aspect-ratio:531/801;background:var(--band-ink);opacity:.04}
+@media (max-width:900px){.band .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- faq ---------- */
+.faq{padding-block:96px}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq h2{font-size:clamp(34px,4vw,52px);line-height:1.04;margin-top:14px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:500 21px/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--ink-2);max-width:62ch}
+@media (max-width:900px){.faq .wrap{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- final cta ---------- */
+.cta{padding-block:40px 110px}
+.cta-card{border-radius:36px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.cta-card img{width:132px;border-radius:30px;box-shadow:0 18px 40px -16px rgba(14,34,56,.45)}
+.cta-card h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin-bottom:14px}
+.cta-card .lede{margin-bottom:28px}
+@media (max-width:760px){.cta-card{grid-template-columns:1fr;gap:28px}.cta-card img{width:96px;border-radius:22px}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);padding-block:40px 56px;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .brand{color:var(--ink);font-size:19px}
+footer p{max-width:64ch;margin-top:12px;line-height:1.55}
+footer nav{display:flex;gap:20px;align-items:flex-start}
+footer nav a{text-decoration:none;color:var(--ink-2)}
+footer nav a:hover{color:var(--ink)}
+/* The locale switcher remains visible when the desktop navigation is hidden. */
+.top .wrap{gap:clamp(8px,1.6vw,20px)}
+.top .nav{gap:clamp(10px,1.4vw,20px)}
+.lang-switch{position:relative;margin-left:auto;flex-shrink:0;font:600 13px/1.2 var(--sans)}
+.top .btn{white-space:nowrap;margin-left:0}
+.lang-switch summary{display:flex;align-items:center;cursor:pointer;padding:8px;gap:4px;border-radius:8px}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary::after{content:"▾"}
+.lang-switch ul{position:absolute;right:0;top:100%;z-index:2;min-width:174px;margin:6px 0 0;padding:5px;list-style:none;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow)}
+.lang-switch a{display:block;padding:9px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.lang-switch a:hover,.lang-switch a[aria-current="page"]{background:var(--accent-soft)}
+@media(max-width:1190px){.top .nav{display:none}}
+@media(max-width:400px){.top .btn{padding:8px 10px;font-size:12px}.top .brand{gap:6px;font-size:20px}.lang-switch summary{padding:7px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="play" viewBox="0 0 512 512"><path fill="#4285F4" d="M48 59.49v393a4.33 4.33 0 0 0 7.37 3.07L260 256 55.37 56.42A4.33 4.33 0 0 0 48 59.49z"/><path fill="#34A853" d="M345.8 174 89.22 32.64l-.16-.09c-4.42-2.4-8.62 3.58-5 7.060l201.13 192.32z"/><path fill="#EA4335" d="M84.08 472.39c-3.64 3.48.56 9.46 5 7.06l.16-.09L345.8 338l-60.61-57.95z"/><path fill="#FBBC04" d="M449.38 231l-71.65-39.46L310.36 256l67.37 64.43L449.38 281c19.49-10.77 19.49-39.23 0-50z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7L16 9.7"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Serviam, início"><span class="donkey" aria-hidden="true"></span>Serviam</a>
+    <nav class="nav" aria-label="Secções">
+      <a href="#plano">Plano de vida</a>
+      <a href="#terco">Santo Terço</a>
+      <a href="#liturgia">Liturgia</a>
+      <a href="#missas">Missas</a>
+      <a href="#visita">Visita</a>
+      <a href="#leituras">Leituras</a>
+      <a href="#oracoes">Orações</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <details class="lang-switch">
+      <summary aria-label="Idioma: Português (Portugal)">PT</summary>
+      <ul>
+        <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="../pt-pt/" lang="pt-PT" hreflang="pt-PT" aria-current="page">Português (Portugal)</a></li>
+        <li><a href="../?lang=en" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../it/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../la/" lang="la" hreflang="la">Latina</a></li>
+        <li><a href="../sv/" lang="sv" hreflang="sv">Svenska</a></li>
+      </ul>
+    </details>
+    <a class="btn" href="#baixar">Descarregar grátis</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Plano de vida · Orações · Escritura</p>
+      <h1>A sua vida de oração, <em>inteira</em>, no bolso.</h1>
+      <p class="lede">As normas do dia com lembretes, o Santo Terço rezado consigo, as leituras da Missa e a Bíblia completa. Uma só aplicação, pensada para o silêncio. Funciona até em modo de avião.</p>
+      <div class="stores" id="baixar-hero">
+        <a class="store as" href="https://apps.apple.com/app/id6836571411" target="_blank" rel="noopener" aria-label="Descarregar na App Store">
+          <svg width="27" height="27" aria-hidden="true"><use href="#apple"/></svg>
+          <span><small>Descarregar na</small><b>App Store</b></span>
+        </a>
+        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.arthurangeli.forja" target="_blank" rel="noopener" aria-label="Disponível no Google Play">
+          <svg width="26" height="26" aria-hidden="true"><use href="#play"/></svg>
+          <span><small>Disponível no</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <div class="trust">
+        <span><svg width="16" height="16"><use href="#check"/></svg>Sem conta</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>Sem anúncios</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>Funciona sem Internet</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>5 idiomas</span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-donkey donkey"></div>
+      <div class="float f1"><span class="tile"><svg width="20" height="20"><use href="#dot"/></svg></span><div><b>Oração da manhã</b><span>Concluída às 6h42</span></div></div>
+      <div class="phone">
+        <div class="screen">
+          <img src="../img/screens/today-light.webp" alt="Ecrã Hoje do Serviam: 4 de 11 normas concluídas, com o Oferecimento das Obras, a Oração da manhã, a Santa Missa e a Leitura do Evangelho assinalados" width="393" height="852" fetchpriority="high">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="float f2"><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></span><div><b>Angelus</b><span>Lembrete às 12h00</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" aria-label="O Serviam em números">
+  <div class="wrap">
+    <div class="num"><b>23</b><span>normas do plano de vida, com lembretes</span></div>
+    <div class="num"><b>114</b><span>orações do devocionário, em até 5 línguas</span></div>
+    <div class="num"><b>4</b><span>Bíblias completas traduzidas da Vulgata</span></div>
+    <div class="num"><b>80</b><span>obras de arte sacra nos mistérios do Rosário</span></div>
+    <div class="num"><b>0</b><span>contas, anúncios ou dados enviados</span></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" aria-label="Porquê um burrinho">
+  <div class="wrap">
+    <span class="donkey" aria-hidden="true"></span>
+    <div>
+      <blockquote>São Josemaria gostava do <em>burrinho da nora</em>: anda às voltas todos os dias, sempre pelo mesmo caminho. É assim que a água chega à horta.</blockquote>
+      <p>O Serviam nasceu desta imagem. Não promete transformar a sua vida numa semana. Ajuda-o a dar a volta de hoje e a de amanhã, com tudo o que precisa num só lugar, sem distrações e sem pressa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 1: PLANO -->
+<section class="chapter" id="plano">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Plano de vida</p>
+      <h2>As normas do dia, pela ordem em que as vive.</h2>
+      <p class="lede">Escolha as suas normas diárias, semanais e mensais. O Serviam organiza-as por momentos do dia: manhã, meio-dia, tarde e noite. Basta um toque para as assinalar.</p>
+      <ul class="points">
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Lembretes à sua medida</b><span>Escolha a hora e os dias de cada norma. Só recebe os alertas que ativar.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Já passou da meia-noite?</b><span>Assinale com um toque o que ficou por marcar ontem. O plano também foi pensado para quem reza mais tarde.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Cada norma explicada</b><span>Saiba em que consiste, quanto tempo dura e como começar. As leituras sugeridas estão à distância de um toque.</span></div></li>
+      </ul>
+    </div>
+    <div class="art">
+      <div class="phone">
+        <div class="screen">
+          <img src="../img/screens/practice-light.webp" alt="Ecrã de uma norma no Serviam: Oração da manhã, com duração, uma sugestão para começar e leituras recomendadas" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2: TERÇO -->
+<section class="chapter flip" id="terco">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Santo Terço guiado</p>
+      <h2>A voz conduz a oração. O ecrã mostra o mistério.</h2>
+      <p class="lede">A voz-guia reza a primeira metade e faz uma pausa para que possa responder. À medida que as contas avançam, o ecrã mostra a cena que se contempla e os versículos do Evangelho que lhe correspondem.</p>
+      <ul class="points">
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Cinco vozes, ao seu ritmo</b><span>Escolha a voz, a velocidade e a duração das pausas.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>As contas indicam-lhe onde vai</b><span>Veja num relance em que mistério e em que Ave-Maria vai. Avance por oração ou por etapa.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>A oração continua no bolso</b><span>Mesmo com o ecrã apagado e o telemóvel no bolso, a oração continua, com controlos no ecrã bloqueado.</span></div></li>
+      </ul>
+    </div>
+    <div class="art">
+      <figure class="painting">
+        <img src="../img/anunciacao.webp" alt="A Anunciação, de Fra Angelico" loading="lazy" width="1100" height="880">
+        <figcaption><span>A Anunciação</span>Fra Angelico, c. 1426 · uma das 80 obras do Rosário na aplicação</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3: LITURGIA -->
+<section class="chapter" id="liturgia">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Liturgia do dia</p>
+      <h2>As leituras da Missa de hoje, como num missal.</h2>
+      <p class="lede">Primeira leitura, salmo e Evangelho, da conferência episcopal correspondente à sua língua. A cor litúrgica do dia, os versículos em vermelho e o refrão do salmo estão sempre à vista.</p>
+      <ul class="points">
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Qualquer dia do calendário</b><span>Prepare-se para a Missa de domingo ou volte a ler as leituras de ontem.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>O refrão do salmo à vista</b><span>Enquanto lê as estrofes, o refrão mantém-se fixo no topo do ecrã.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Sublinhe o que mais o tocar</b><span>Selecione uma frase e guarde-a para a oração da tarde.</span></div></li>
+      </ul>
+    </div>
+    <div class="art">
+      <div class="phone">
+        <div class="screen">
+          <img src="../img/screens/liturgy-light.webp" alt="Leituras da Missa no Serviam, com a cor litúrgica do dia e os versículos numerados em vermelho" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER: MISSAS -->
+<section class="chapter flip" id="missas">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Missas nas proximidades</p>
+      <h2>A próxima Missa, a dois passos de si.</h2>
+      <p class="lede">Em viagem, numa cidade nova ou com pouco tempo: o Serviam mostra-lhe as igrejas mais próximas, a hora da próxima Missa em cada uma e como lá chegar.</p>
+      <ul class="points">
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Missa, Confissão e Adoração</b><span>Veja os horários de toda a semana em cada igreja, com o dia de hoje em destaque.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>No mapa e na lista</b><span>Arraste o mapa para outra zona, escolha o raio de pesquisa e procure uma igreja pelo nome.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Indicações com um toque</b><span>Abra o itinerário no Waze, no Google Maps ou na app Mapas da Apple e guarde as suas igrejas favoritas.</span></div></li>
+      </ul>
+    </div>
+    <div class="art pair">
+      <div class="phone back">
+        <div class="screen">
+          <img src="../img/screens/church-light.webp" alt="Página da Catedral da Sé no Serviam: próxima Missa hoje às 12h00, botão Como chegar e horários da semana" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="phone front">
+        <div class="screen">
+          <img src="../img/screens/masstimes-light.webp" alt="Missas nas proximidades: três igrejas no mapa e na lista, com a hora da próxima Missa em cada uma" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER: VISITA A DISTÂNCIA -->
+<section class="visit" id="visita" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow"><span class="new">NOVO</span>Visita à distância</p>
+      <h2 id="visit-title"><span>Jesus está a 640&nbsp;metros.</span> <em>Volte-se para Ele.</em></h2>
+      <p class="lede">Nem sempre passamos por uma igreja. Mas há sempre um sacrário perto de si. Levante o telemóvel e a câmara mostra <strong>na direção certa</strong>o sacrário dourado da igreja mais próxima, com a lamparina acesa. Quando se volta para Ele, o telemóvel vibra e a visita começa ali mesmo.</p>
+      <ol class="steps">
+        <li><b>Levante o telemóvel</b><span>O Serviam encontra as igrejas à sua volta, num raio de 3&nbsp;km.</span></li>
+        <li><b>Volte-se para o sacrário</b><span>Siga o sacrário no ecrã. Quando estiver voltado para ele, o telemóvel vibra.</span></li>
+        <li><b>Faça a visita</b><span>Uma oração, três minutos de silêncio e a norma fica assinalada.</span></li>
+      </ol>
+      <p class="fine"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.4 3.4 8.2 8 9 4.6-.8 8-4.6 8-9V6z"/></svg><span>No escritório, em casa à noite ou numa cidade desconhecida. A câmara e a localização só são usadas neste ecrã e nada sai do seu telemóvel.</span></p>
+    </div>
+
+    <div class="visit-art" aria-hidden="true">
+      <div class="phone">
+        <div class="cam">
+          <svg class="world" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1B30"/><stop offset=".42" stop-color="#2B3E63"/><stop offset=".6" stop-color="#8E6A6E"/><stop offset=".7" stop-color="#E0A26A"/><stop offset=".74" stop-color="#2A2A34"/><stop offset="1" stop-color="#15161C"/></linearGradient>
+              <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C1"/><stop offset=".45" stop-color="#E6B84A"/><stop offset="1" stop-color="#9A7420"/></linearGradient>
+              <linearGradient id="thread" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C1" stop-opacity=".7"/><stop offset="1" stop-color="#FFF1C1" stop-opacity="0"/></linearGradient>
+              <radialGradient id="glow"><stop offset="0" stop-color="#F2CF73" stop-opacity=".55"/><stop offset="1" stop-color="#F2CF73" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lamp"><stop offset="0" stop-color="#FF8A5C" stop-opacity=".9"/><stop offset="1" stop-color="#E0473A" stop-opacity="0"/></radialGradient>
+              <linearGradient id="street" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A33"/><stop offset="1" stop-color="#101116"/></linearGradient>
+            </defs>
+            <rect width="393" height="852" fill="url(#sky)"/>
+            <g fill="#fff" opacity=".7"><circle cx="40" cy="120" r="1"/><circle cx="120" cy="80" r=".8"/><circle cx="300" cy="140" r="1.1"/><circle cx="350" cy="70" r=".7"/><circle cx="220" cy="200" r=".8"/><circle cx="70" cy="250" r=".6"/></g>
+            <g class="pan">
+              <!-- far skyline -->
+              <path fill="#24263A" d="M-200 600V548h40v-20h30v34h50v-50h22v-14h14v14h20v66h40v-30h50v-18h18v48h36v-60h46v60h30v-22h26v-30h12v30h40v46h50v-36h34v-24h40v60h44v-40h30v40h40v-28h44v52h40V600z"/>
+              <!-- the church in focus: nave, tower, cross -->
+              <g fill="#1A1C2A">
+                <rect x="160" y="540" width="76" height="66"/>
+                <path d="M156 542l42-26 42 26z"/>
+                <rect x="232" y="480" width="26" height="126"/>
+                <path d="M230 482l15-26 15 26z"/>
+                <rect x="244" y="436" width="2.4" height="22"/><rect x="238" y="443" width="14" height="2.4"/>
+              </g>
+              <g fill="#F7C978" opacity=".8"><rect x="174" y="560" width="6" height="12" rx="3"/><rect x="194" y="560" width="6" height="12" rx="3"/><rect x="214" y="560" width="6" height="12" rx="3"/><rect x="241" y="500" width="8" height="12" rx="4"/></g>
+              <!-- other churches: white outlines on the horizon -->
+              <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M30 552v-14l7-6 7 6v14zM37 532v-7M34 527.5h6"/>
+                <path d="M338 556v-12l6-5 6 5v12zM344 539v-6M341.5 535h5"/>
+                <path d="M-80 552v-14l7-6 7 6v14zM-73 532v-7M-76 527.5h6"/>
+              </g>
+              <!-- near buildings and street -->
+              <path fill="#121320" d="M-200 852V600h96v-60h70v60h40V620h60v232zM300 852V590h54v-40h70v300z"/>
+              <g fill="#F2B866" opacity=".55"><rect x="-90" y="560" width="8" height="10"/><rect x="-70" y="580" width="8" height="10"/><rect x="316" y="610" width="8" height="10"/><rect x="336" y="630" width="8" height="10"/><rect x="368" y="572" width="8" height="10"/></g>
+              <path fill="url(#street)" d="M-200 852C-40 700 120 640 196 612c76 28 236 88 394 240z" opacity=".85"/>
+              <!-- the tabernacle, held to the church by a thread -->
+              <ellipse class="halo" cx="196" cy="320" rx="120" ry="120" fill="url(#glow)"/>
+              <line x1="196" y1="378" x2="196" y2="536" stroke="url(#thread)" stroke-width="1.4"/>
+
+              <g>
+                <path fill="url(#gold)" d="M164 300h64v74h-64z"/>
+                <path fill="url(#gold)" d="M158 300l38-30 38 30z"/>
+                <rect x="194.5" y="244" width="3" height="22" fill="#FFF1C1"/><rect x="188" y="251" width="16" height="3" fill="#FFF1C1"/>
+                <rect x="156" y="372" width="80" height="8" rx="2" fill="#9A7420"/>
+                <rect x="172" y="312" width="22" height="54" rx="2" fill="#C99A35"/><rect x="198" y="312" width="22" height="54" rx="2" fill="#C99A35"/>
+                <g stroke="#FFF1C1" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M183 326v14M177 333h12M209 326v14M203 333h12"/></g>
+                <circle cx="191" cy="346" r="1.8" fill="#7A5A14"/><circle cx="201" cy="346" r="1.8" fill="#7A5A14"/>
+              </g>
+              <!-- the sanctuary lamp -->
+              <g transform="translate(252 330)">
+                <circle r="26" fill="url(#lamp)" class="halo"/>
+                <line x1="0" y1="-34" x2="0" y2="-6" stroke="#B8902E" stroke-width="1"/>
+                <path d="M-7 -6h14l-3 12h-8z" fill="#B8902E"/>
+                <path class="flame" d="M0 -14c3 4 4 6 0 9-4-3-3-5 0-9z" fill="#FF6A4A"/>
+              </g>
+            </g>
+          </svg>
+          <div class="ring"></div>
+          <div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="chip"><i></i>3 igrejas nas proximidades</div>
+          <div class="panel">
+            <div class="state"><i></i>Voltado para o Santíssimo</div>
+            <div class="row">
+              <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="nm"><b>Paróquia São José</b><small>640 m · Missa hoje às 19h00</small></div>
+              <span class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="go"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Fazer visita</div>
+          </div>
+          <div class="sbar" aria-hidden="true" style="color:#fff"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4: LEITURAS -->
+<section class="chapter" id="leituras">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Leituras</p>
+      <h2>Tudo o que lê na oração, numa só estante.</h2>
+      <p class="lede">O separador Leituras reúne o que alimenta a oração mental: duas novas meditações por dia, a Sagrada Escritura e as obras de São Josemaria, cada uma com a sua capa. Quando voltar a abrir um livro, retoma onde ficou.</p>
+      <ul class="points">
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Duas meditações por dia</b><span>Falar com Deus e a meditação do site do Opus Dei, disponíveis logo de manhã.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>A Bíblia completa, sem Internet</b><span>Matos Soares, Douay-Rheims, Martini e a Vulgata Clementina, com pesquisa por palavra ou referência, como «Jo 3,16».</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Caminho, Sulco, Forja e mais</b><span>Oito obras de São Josemaria. Vá diretamente a um ponto pelo número ou escolha um ao acaso.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Textos e áudios</b><span>Abra o separador Áudios e ouça meditações pregadas por sacerdotes.</span></div></li>
+      </ul>
+    </div>
+    <div class="art pair">
+      <div class="phone back">
+        <div class="screen">
+          <img src="../img/screens/bible-light.webp" alt="O Evangelho de São João, capítulo 1, no leitor da Bíblia do Serviam" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="phone front">
+        <div class="screen">
+          <img src="../img/screens/readings-light.webp" alt="Separador Leituras do Serviam: meditações do dia, Sagrada Escritura e as obras de São Josemaria com capas coloridas" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 5: ORAÇÕES -->
+<section class="chapter flip" id="oracoes">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Devocionário</p>
+      <h2>114 orações, na sua língua e na da Igreja.</h2>
+      <p class="lede">Das orações do dia a dia aos hinos e às preces pelos defuntos, em doze categorias. Leia numa só língua ou em duas lado a lado, com o latim à distância de um toque.</p>
+      <ul class="points">
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Lado a lado</b><span>Português e latim, ou qualquer combinação entre cinco línguas, linha a linha.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>O ℣ e o ℟ no lugar certo</b><span>Orações em diálogo, como no breviário, prontas a rezar em grupo.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Pesquisa e favoritos</b><span>Pesquise por uma palavra e guarde as orações que costuma rezar.</span></div></li>
+      </ul>
+    </div>
+    <div class="art">
+      <div class="phone">
+        <div class="screen dark">
+          <img src="../img/screens/prayer-dark.webp" alt="Oração ao Anjo da Guarda em português e latim, lado a lado, no modo escuro" width="393" height="852" loading="lazy">
+          <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
+          <div class="island" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="more-head">
+      <div><p class="eyebrow">E mais</p><h2 id="more-title">Tudo o que acompanha o dia de quem reza.</h2></div>
+      <p class="lede">Cada pormenor foi pensado para que o telemóvel não o distraia e possa concentrar-se no que importa.</p>
+    </div>
+    <div class="bento">
+      <div class="cell span2 via">
+        <img src="../img/via-sacra.webp" alt="Jesus carrega a cruz, pintura de Gebhard Fugel" loading="lazy">
+        <div>
+          <h3>Via Sacra</h3>
+          <p>As catorze estações, em páginas que pode deslizar, com a meditação de São Josemaria e a série de pinturas de Gebhard Fugel.</p>
+          <p class="credit">Gebhard Fugel, 1921 · domínio público</p>
+        </div>
+      </div>
+      <div class="cell span2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Temporizador de oração</h3>
+        <p>Meia hora de oração mental sem ter de olhar para o relógio. A contagem aparece na Dynamic Island e no ecrã bloqueado, e um toque discreto assinala o fim.</p>
+        <div class="di"><i></i>24:58 <small>Oração</small></div>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Notas com Face ID</h3>
+        <p>Os seus propósitos, luzes da oração e apontamentos de apostolado, acessíveis apenas a si.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Um ponto ao acaso</h3>
+        <p>Não sabe por onde começar a oração? Peça um ponto de Caminho, Sulco ou Forja.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Guardados e destaques</h3>
+        <p>Guarde pontos e sublinhe frases na Bíblia, nos livros e nas meditações.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Cópia de segurança cifrada</h3>
+        <p>Transfira tudo para um novo telemóvel num ficheiro protegido por palavra-passe.</p>
+      </div>
+      <div class="cell span2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Reze na sua língua e em latim</h3>
+        <p>Interface e conteúdos em português do Brasil e de Portugal, inglês, espanhol e italiano. Leia em duas línguas lado a lado, incluindo o latim.</p>
+        <div class="langs"><span>Português</span><span>English</span><span>Español</span><span>Italiano</span><span>Latina</span></div>
+      </div>
+      <div class="cell span2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Tom de papel de dia, modo escuro à noite</h3>
+        <p>Um tema claro com o tom do papel e um modo escuro para a oração antes de dormir. Ajuste o tamanho do texto como lhe for mais confortável.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="band" aria-labelledby="privacy-title">
+  <span class="donkey" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Privacidade</p>
+      <h2 id="privacy-title">A sua oração fica entre si e Deus.</h2>
+      <p class="lede">O Serviam não exige registo, não mostra anúncios nem segue a sua atividade. O seu plano, os destaques e as notas ficam guardados no seu telemóvel.</p>
+    </div>
+    <div class="locks">
+      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>Sem conta nem início de sessão</b><span>Abra a aplicação e comece. Não pedimos o seu nome nem endereço de e-mail.</span></div></div>
+      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Tudo no dispositivo</b><span>O plano, as orações e a Bíblia funcionam sem Internet.</span></div></div>
+      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Notas protegidas</b><span>Para abrir, use o Face ID, a impressão digital ou o código do dispositivo.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="perguntas" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Perguntas</p>
+      <h2 id="faq-title">Antes de descarregar.</h2>
+    </div>
+    <div>
+      <details open>
+        <summary>O Serviam é gratuito?</summary>
+        <p>Sim. A aplicação é gratuita, sem anúncios e sem compras integradas.</p>
+      </details>
+      <details>
+        <summary>Preciso de Internet?</summary>
+        <p>Não para o essencial. O plano de vida, as orações, o Santo Terço e as quatro Bíblias ficam no dispositivo. A meditação do dia, as leituras da Missa, os livros de São Josemaria e as Missas próximas precisam de ligação quando os abre. A meditação e a liturgia guardam a última cópia.</p>
+      </details>
+      <details>
+        <summary>É uma aplicação oficial do Opus Dei?</summary>
+        <p>Não. O Serviam é um projeto independente, criado por um fiel que quis reunir num só lugar o que usa todos os dias. Os textos de São Josemaria vêm de escriva.org. As meditações e as cartas vêm das páginas públicas de opusdei.org e hablarcondios.org.</p>
+      </details>
+      <details>
+        <summary>Funciona no iPhone e no Android?</summary>
+        <p>Sim. Está na App Store para iPhone e no Google Play para Android, com as mesmas funcionalidades nas duas plataformas.</p>
+      </details>
+      <details>
+        <summary>Posso escolher só algumas normas?</summary>
+        <p>Sim. Da primeira vez que abre a aplicação, escolhe as normas que vive e pode alterá-las quando quiser. Os lembretes são opcionais: pode escolher a hora e os dias de cada um.</p>
+      </details>
+      <details>
+        <summary>E se mudar de telemóvel?</summary>
+        <p>Crie uma cópia de segurança no Perfil. É um ficheiro cifrado com a sua palavra-passe, que pode guardar onde quiser e restaurar no novo dispositivo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta" id="baixar" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card">
+      <img src="../img/icon-play-512.png" alt="Ícone do Serviam: um burrinho azul sobre fundo creme" width="132" height="132">
+      <div>
+        <h2 id="cta-title">Comece a volta de hoje.</h2>
+        <p class="lede">Descarregue o Serviam e configure o seu plano de vida em menos de um minuto.</p>
+        <div class="stores">
+          <a class="store as" href="https://apps.apple.com/app/id6836571411" target="_blank" rel="noopener" aria-label="Descarregar na App Store">
+            <svg width="27" height="27" aria-hidden="true"><use href="#apple"/></svg>
+            <span><small>Descarregar na</small><b>App Store</b></span>
+          </a>
+          <a class="store gp" href="https://play.google.com/store/apps/details?id=com.arthurangeli.forja" target="_blank" rel="noopener" aria-label="Disponível no Google Play">
+            <svg width="26" height="26" aria-hidden="true"><use href="#play"/></svg>
+            <span><small>Disponível no</small><b>Google Play</b></span>
+          </a>
+        </div>
+        <p class="stores-note">Grátis no iPhone e no Android, sem conta e sem anúncios.</p>
+        <div class="qr" id="qr"><div class="code" id="qr-code"></div><div><b>Está no computador?</b>Aponte a câmara do telemóvel para o código e descarregue a aplicação diretamente no dispositivo.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#inicio"><span class="donkey" aria-hidden="true"></span>Serviam</a>
+      <p>O Serviam é uma aplicação independente e não é uma publicação oficial do Opus Dei. Textos de São Josemaria fornecidos por <a href="https://escriva.org" target="_blank" rel="noopener">escriva.org</a>. Pinturas em domínio público, via Wikimedia Commons. App Store é uma marca da Apple Inc. Google Play é uma marca da Google LLC.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#plano">Recursos</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="#baixar">Descarregar</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var top=document.getElementById('top');
+    function onScroll(){top.classList.toggle('scrolled',window.scrollY>8)}
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  })();
+  (function(){
+    // Put the visitor's own store first: Android sees Google Play on the left.
+    var ua=navigator.userAgent||'';
+    if(/Android/i.test(ua)){
+      document.querySelectorAll('.stores').forEach(function(g){var p=g.querySelector('.gp');if(p)g.insertBefore(p,g.firstChild)});
+    }
+    // Play the camera story once, when the phone comes into view.
+    var v=document.getElementById('visita');
+    if(v&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      v.classList.add('armed');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.classList.add('play');io.disconnect()}})},{threshold:.45});
+      io.observe(v.querySelector('.visit-art'));
+    }
+  })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+  window.addEventListener('load',function(){
+    if(typeof qrcode!=='function')return;
+    try{
+      var q=qrcode(0,'M');q.addData('https://arthurlds.github.io/serviam-app/#baixar');q.make();
+      document.getElementById('qr-code').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+      document.getElementById('qr').classList.add('ready');
+    }catch(e){}
+  });
+</script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Serviam: Plano de Vida</title>
+<title>Serviam: Plan of Life</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Plano de vida, Santo Terço guiado, leituras da Missa e a Bíblia inteira num app só. Funciona offline, sem conta e sem anúncios. Para iPhone e Android.">
-<meta property="og:title" content="Serviam: Plano de Vida">
-<meta property="og:description" content="Sua vida de oração, inteira, no bolso. Normas, terço guiado, liturgia do dia e a Escritura. Offline, sem conta, sem anúncios.">
+<meta name="description" content="A plan of life, a guided Rosary, Mass readings, and the complete Bible in one app. Works offline, with no account or ads. For iPhone and Android.">
+<meta property="og:title" content="Serviam: Plan of Life">
+<meta property="og:description" content="Your whole prayer life in your pocket. A plan of life, a guided Rosary, the daily liturgy, and Scripture. Offline, with no account or ads.">
 <meta property="og:image" content="https://arthurlds.github.io/serviam-app/img/icon-play-512.png">
 <meta property="og:url" content="https://arthurlds.github.io/serviam-app/">
 <meta property="og:type" content="website">
@@ -17,6 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap">
+<link rel="canonical" href="https://arthurlds.github.io/serviam-app/">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurlds.github.io/serviam-app/pt-br/">
+<link rel="alternate" hreflang="pt-PT" href="https://arthurlds.github.io/serviam-app/pt-pt/">
+<link rel="alternate" hreflang="en" href="https://arthurlds.github.io/serviam-app/">
+<link rel="alternate" hreflang="es" href="https://arthurlds.github.io/serviam-app/es/">
+<link rel="alternate" hreflang="it" href="https://arthurlds.github.io/serviam-app/it/">
+<link rel="alternate" hreflang="la" href="https://arthurlds.github.io/serviam-app/la/">
+<link rel="alternate" hreflang="sv" href="https://arthurlds.github.io/serviam-app/sv/">
+<link rel="alternate" hreflang="x-default" href="https://arthurlds.github.io/serviam-app/">
+<script src="i18n/locale.js"></script>
 <style>
 /* Layout: a book's rhythm. Garamond chapters, a calm cream page, the app's own screens
    rebuilt in HTML as the illustrations. One bold moment: the donkey, huge, in the hero. */
@@ -312,6 +322,19 @@ footer p{max-width:64ch;margin-top:12px;line-height:1.55}
 footer nav{display:flex;gap:20px;align-items:flex-start}
 footer nav a{text-decoration:none;color:var(--ink-2)}
 footer nav a:hover{color:var(--ink)}
+/* The locale switcher remains visible when the desktop navigation is hidden. */
+.top .wrap{gap:clamp(8px,1.6vw,20px)}
+.top .nav{gap:clamp(10px,1.4vw,20px)}
+.lang-switch{position:relative;margin-left:auto;flex-shrink:0;font:600 13px/1.2 var(--sans)}
+.top .btn{white-space:nowrap;margin-left:0}
+.lang-switch summary{display:flex;align-items:center;cursor:pointer;padding:8px;gap:4px;border-radius:8px}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary::after{content:"▾"}
+.lang-switch ul{position:absolute;right:0;top:100%;z-index:2;min-width:174px;margin:6px 0 0;padding:5px;list-style:none;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow)}
+.lang-switch a{display:block;padding:9px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.lang-switch a:hover,.lang-switch a[aria-current="page"]{background:var(--accent-soft)}
+@media(max-width:1190px){.top .nav{display:none}}
+@media(max-width:400px){.top .btn{padding:8px 10px;font-size:12px}.top .brand{gap:6px;font-size:20px}.lang-switch summary{padding:7px}}
 </style>
 </head>
 <body>
@@ -325,18 +348,30 @@ footer nav a:hover{color:var(--ink)}
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Serviam, início"><span class="donkey" aria-hidden="true"></span>Serviam</a>
-    <nav class="nav" aria-label="Seções">
-      <a href="#plano">Plano de vida</a>
-      <a href="#terco">Santo Terço</a>
-      <a href="#liturgia">Liturgia</a>
-      <a href="#missas">Missas</a>
-      <a href="#visita">Visita</a>
-      <a href="#leituras">Leituras</a>
-      <a href="#oracoes">Orações</a>
-      <a href="#perguntas">Perguntas</a>
+    <a class="brand" href="#inicio" aria-label="Serviam, home"><span class="donkey" aria-hidden="true"></span>Serviam</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#plano">Plan of Life</a>
+      <a href="#terco">Holy Rosary</a>
+      <a href="#liturgia">Liturgy</a>
+      <a href="#missas">Mass Times</a>
+      <a href="#visita">Visit</a>
+      <a href="#leituras">Readings</a>
+      <a href="#oracoes">Prayers</a>
+      <a href="#perguntas">FAQ</a>
     </nav>
-    <a class="btn" href="#baixar">Baixar grátis</a>
+    <details class="lang-switch">
+      <summary aria-label="Language: English">EN</summary>
+      <ul>
+        <li><a href="./pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="./pt-pt/" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a></li>
+        <li><a href="./?lang=en" lang="en" hreflang="en" aria-current="page">English</a></li>
+        <li><a href="./es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="./it/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="./la/" lang="la" hreflang="la">Latina</a></li>
+        <li><a href="./sv/" lang="sv" hreflang="sv">Svenska</a></li>
+      </ul>
+    </details>
+    <a class="btn" href="#baixar">Download for free</a>
   </div>
 </header>
 
@@ -346,60 +381,60 @@ footer nav a:hover{color:var(--ink)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Plano de vida · Orações · Escritura</p>
-      <h1>Sua vida de oração, <em>inteira</em>, no bolso.</h1>
-      <p class="lede">As normas do dia com lembretes, o Santo Terço rezado com você, as leituras da Missa e a Bíblia completa. Um app só, desenhado para o silêncio. Funciona até no modo avião.</p>
+      <p class="eyebrow">Plan of Life · Prayers · Scripture</p>
+      <h1>Your prayer life, <em>all of it</em>, in your pocket.</h1>
+      <p class="lede">Daily practices with reminders, a Rosary to pray along with, Mass readings, and the complete Bible. One app designed for quiet, even in airplane mode.</p>
       <div class="stores" id="baixar-hero">
-        <a class="store as" href="https://apps.apple.com/app/id6836571411" target="_blank" rel="noopener" aria-label="Baixar na App Store">
+        <a class="store as" href="https://apps.apple.com/app/id6836571411" target="_blank" rel="noopener" aria-label="Download on the App Store">
           <svg width="27" height="27" aria-hidden="true"><use href="#apple"/></svg>
-          <span><small>Baixar na</small><b>App Store</b></span>
+          <span><small>Download on the</small><b>App Store</b></span>
         </a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.arthurangeli.forja" target="_blank" rel="noopener" aria-label="Disponível no Google Play">
+        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.arthurangeli.forja" target="_blank" rel="noopener" aria-label="Get it on Google Play">
           <svg width="26" height="26" aria-hidden="true"><use href="#play"/></svg>
-          <span><small>Disponível no</small><b>Google Play</b></span>
+          <span><small>Get it on</small><b>Google Play</b></span>
         </a>
       </div>
       <div class="trust">
-        <span><svg width="16" height="16"><use href="#check"/></svg>Sem conta</span>
-        <span><svg width="16" height="16"><use href="#check"/></svg>Sem anúncios</span>
-        <span><svg width="16" height="16"><use href="#check"/></svg>Funciona offline</span>
-        <span><svg width="16" height="16"><use href="#check"/></svg>5 idiomas</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>No account</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>No ads</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>Works offline</span>
+        <span><svg width="16" height="16"><use href="#check"/></svg>5 languages</span>
       </div>
     </div>
 
     <div class="hero-art" aria-hidden="true">
       <div class="hero-donkey donkey"></div>
-      <div class="float f1"><span class="tile"><svg width="20" height="20"><use href="#dot"/></svg></span><div><b>Oração da manhã</b><span>Feito às 6:42</span></div></div>
+      <div class="float f1"><span class="tile"><svg width="20" height="20"><use href="#dot"/></svg></span><div><b>Morning prayer</b><span>Done at 6:42</span></div></div>
       <div class="phone">
         <div class="screen">
-          <img src="img/screens/today-light.webp" alt="Tela Hoje do Serviam: 4 de 11 normas feitas, com Oferecimento de obras, Oração da manhã, Santa Missa e Leitura do Evangelho marcadas" width="393" height="852" fetchpriority="high">
+          <img src="img/screens/today-light.webp" alt="Today screen in Serviam: 4 of 11 practices complete, with the Morning Offering, morning prayer, Holy Mass, and Gospel reading checked off" width="393" height="852" fetchpriority="high">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="float f2"><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></span><div><b>Angelus</b><span>Lembrete às 12:00</span></div></div>
+      <div class="float f2"><span class="tile"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></span><div><b>Angelus</b><span>Reminder at 12:00</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- NUMBERS -->
-<section class="numbers" aria-label="O Serviam em números">
+<section class="numbers" aria-label="Serviam in numbers">
   <div class="wrap">
-    <div class="num"><b>23</b><span>normas do plano de vida, com lembrete</span></div>
-    <div class="num"><b>114</b><span>orações do devocionário, em até 5 idiomas</span></div>
-    <div class="num"><b>4</b><span>Bíblias completas traduzidas da Vulgata</span></div>
-    <div class="num"><b>80</b><span>obras de arte sacra nos mistérios do Rosário</span></div>
-    <div class="num"><b>0</b><span>contas, anúncios ou dados enviados</span></div>
+    <div class="num"><b>23</b><span>plan-of-life practices with reminders</span></div>
+    <div class="num"><b>114</b><span>prayers in up to 5 languages</span></div>
+    <div class="num"><b>4</b><span>complete Bibles from the Vulgate tradition</span></div>
+    <div class="num"><b>80</b><span>works of sacred art for the mysteries of the Rosary</span></div>
+    <div class="num"><b>0</b><span>accounts, ads, or data sent</span></div>
   </div>
 </section>
 
 <!-- STORY -->
-<section class="story" aria-label="Por que um burrinho">
+<section class="story" aria-label="Why a little donkey?">
   <div class="wrap">
     <span class="donkey" aria-hidden="true"></span>
     <div>
-      <blockquote>São Josemaría gostava do <em>burrinho de nora</em>: dá voltas, todos os dias, sempre no mesmo caminho. É assim que a água chega à horta.</blockquote>
-      <p>O Serviam nasceu dessa imagem. Não promete transformar a sua vida em uma semana. Ajuda você a dar a volta de hoje, e a de amanhã, com tudo o que precisa num lugar só, sem distração e sem pressa.</p>
+      <blockquote>Saint Josemaría liked the <em>donkey at the waterwheel</em>: day after day, it walks the same circle. That is how water reaches the garden.</blockquote>
+      <p>Serviam grew out of that image. It does not promise to change your life in a week. It helps you make today's round, and tomorrow's, with everything you need in one place, without distraction or hurry.</p>
     </div>
   </div>
 </section>
@@ -408,19 +443,19 @@ footer nav a:hover{color:var(--ink)}
 <section class="chapter" id="plano">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">Plano de vida</p>
-      <h2>As normas do dia, na ordem em que você as vive.</h2>
-      <p class="lede">Escolha as suas normas, diárias, semanais e mensais, e o Serviam organiza o dia por momentos: manhã, meio-dia, tarde e noite. Marcar é um toque.</p>
+      <p class="eyebrow">Plan of Life</p>
+      <h2>Your daily practices, in the order you live them.</h2>
+      <p class="lede">Choose your daily, weekly, and monthly practices. Serviam organizes them into morning, midday, afternoon, and evening. Check them off with a tap.</p>
       <ul class="points">
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Lembretes que respeitam você</b><span>Escolha a hora e os dias de cada norma. Nada toca sem você pedir.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Passou da meia-noite?</b><span>Marque o que ficou de ontem num toque. O plano entende quem reza tarde.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Cada norma explicada</b><span>O que é, quanto dura e uma dica para começar, com as leituras certas a um toque.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Reminders on your terms</b><span>Choose the time and days for each practice. Nothing rings unless you ask it to.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Past midnight?</b><span>Check off yesterday's unfinished practices with a tap. Serviam makes room for those who pray late.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Every practice explained</b><span>Find out what it is, how long it takes, and how to begin, with suggested readings a tap away.</span></div></li>
       </ul>
     </div>
     <div class="art">
       <div class="phone">
         <div class="screen">
-          <img src="img/screens/practice-light.webp" alt="Tela de uma norma no Serviam: Oração da manhã, com duração, dica para começar e leituras sugeridas" width="393" height="852" loading="lazy">
+          <img src="img/screens/practice-light.webp" alt="Morning prayer in Serviam, showing the duration, a tip for getting started, and suggested readings" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
@@ -433,19 +468,19 @@ footer nav a:hover{color:var(--ink)}
 <section class="chapter flip" id="terco">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">Santo Terço guiado</p>
-      <h2>A voz conduz a oração. A tela mostra o mistério.</h2>
-      <p class="lede">O guia reza a primeira metade e faz silêncio para você responder. Enquanto isso, a tela mostra a cena que se contempla e o Evangelho dela, versículo a versículo, conforme as contas avançam.</p>
+      <p class="eyebrow">Guided Holy Rosary</p>
+      <h2>A voice leads the prayer. The screen shows the mystery.</h2>
+      <p class="lede">The guide prays the first half, then leaves a pause for you to respond. As the beads advance, the screen shows the scene you are contemplating and its Gospel passage, verse by verse.</p>
       <ul class="points">
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Cinco vozes, o seu ritmo</b><span>Escolha quem conduz, a velocidade e o tamanho das pausas.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>As contas mostram onde você está</b><span>Um olhar responde "que mistério, que Ave-Maria?". Pule por oração ou por etapa.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Continua no bolso</b><span>Tela apagada, telefone guardado: a oração segue, com controles na tela de bloqueio.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Five voices, at your pace</b><span>Choose a voice, a speed, and the length of the pauses.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>The beads show where you are</b><span>See the current mystery and Hail Mary at a glance. Skip by prayer or by section.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Keeps going in your pocket</b><span>Turn off the screen and put away your phone. The Rosary keeps playing, with controls on the lock screen.</span></div></li>
       </ul>
     </div>
     <div class="art">
       <figure class="painting">
-        <img src="img/anunciacao.webp" alt="A Anunciação, de Fra Angelico" loading="lazy" width="1100" height="880">
-        <figcaption><span>A Anunciação</span>Fra Angelico, c. 1426 · uma das 80 obras do Rosário no app</figcaption>
+        <img src="img/anunciacao.webp" alt="The Annunciation by Fra Angelico" loading="lazy" width="1100" height="880">
+        <figcaption><span>The Annunciation</span>Fra Angelico, c. 1426 · one of 80 works of art in the app's Rosary</figcaption>
       </figure>
     </div>
   </div>
@@ -455,19 +490,19 @@ footer nav a:hover{color:var(--ink)}
 <section class="chapter" id="liturgia">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">Liturgia do dia</p>
-      <h2>As leituras da Missa de hoje, como num missal.</h2>
-      <p class="lede">Primeira leitura, salmo e Evangelho, direto da conferência episcopal do seu idioma. A cor litúrgica do dia, os versículos em vermelho de rubrica e a resposta do salmo sempre à vista.</p>
+      <p class="eyebrow">Daily Liturgy</p>
+      <h2>Today's Mass readings, as in a missal.</h2>
+      <p class="lede">The first reading, psalm, and Gospel come directly from the bishops' conference for your language. See the day's liturgical color, verse numbers in rubric red, and the psalm response.</p>
       <ul class="points">
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Qualquer dia do calendário</b><span>Prepare a Missa de domingo ou releia a de ontem.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>A resposta do salmo à vista</b><span>Enquanto você lê as estrofes, o refrão fica fixo no alto da tela.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Grife o que tocar você</b><span>Selecione uma frase e guarde-a para a oração da tarde.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Any day on the calendar</b><span>Prepare for Sunday Mass or revisit yesterday's readings.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Keep the psalm response in view</b><span>The response stays at the top as you read each stanza.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Highlight what speaks to you</b><span>Select a line and save it for afternoon prayer.</span></div></li>
       </ul>
     </div>
     <div class="art">
       <div class="phone">
         <div class="screen">
-          <img src="img/screens/liturgy-light.webp" alt="Leituras da Missa no Serviam, com a cor litúrgica do dia e os versículos numerados em vermelho" width="393" height="852" loading="lazy">
+          <img src="img/screens/liturgy-light.webp" alt="Mass readings in Serviam, with the day&#x27;s liturgical color and verse numbers in red" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
@@ -480,26 +515,26 @@ footer nav a:hover{color:var(--ink)}
 <section class="chapter flip" id="missas">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">Missas por perto</p>
-      <h2>A próxima Missa, a dois passos de você.</h2>
-      <p class="lede">Viajando, numa cidade nova ou com a agenda apertada: o Serviam mostra as igrejas mais próximas, a hora da próxima Missa em cada uma e como chegar.</p>
+      <p class="eyebrow">Mass Nearby</p>
+      <h2>Find your next Mass close by.</h2>
+      <p class="lede">Whether you are traveling, in a new city, or short on time, Serviam shows nearby churches, the next Mass at each one, and how to get there.</p>
       <ul class="points">
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Missa, Confissão e Adoração</b><span>Os horários da semana inteira de cada igreja, com o dia de hoje destacado.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>No mapa e na lista</b><span>Arraste o mapa para outra região, escolha o raio e procure uma igreja pelo nome.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Como chegar num toque</b><span>Abra a rota no Waze, no Google Maps ou no Mapas da Apple, e guarde as suas igrejas favoritas.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Mass, Confession, and Adoration</b><span>See each church's full weekly schedule, with today highlighted.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>On the map and in a list</b><span>Pan to another area, choose a search radius, or look up a church by name.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Directions with a tap</b><span>Open directions in Waze, Google Maps, or Apple Maps, and save your favorite churches.</span></div></li>
       </ul>
     </div>
     <div class="art pair">
       <div class="phone back">
         <div class="screen">
-          <img src="img/screens/church-light.webp" alt="Página da Catedral da Sé no Serviam: próxima Missa hoje às 12:00, botão Como chegar e horários da semana" width="393" height="852" loading="lazy">
+          <img src="img/screens/church-light.webp" alt="Sé Cathedral in Serviam: the next Mass today at noon, a Directions button, and the weekly schedule" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
       </div>
       <div class="phone front">
         <div class="screen">
-          <img src="img/screens/masstimes-light.webp" alt="Missas por perto: três igrejas no mapa e na lista, com a hora da próxima Missa de cada uma" width="393" height="852" loading="lazy">
+          <img src="img/screens/masstimes-light.webp" alt="Mass Nearby: three churches on the map and in the list, with the next Mass time at each" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
@@ -512,15 +547,15 @@ footer nav a:hover{color:var(--ink)}
 <section class="visit" id="visita" aria-labelledby="visit-title">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow"><span class="new">NOVO</span>Visita a distância</p>
-      <h2 id="visit-title"><span>Jesus está a 640&nbsp;metros.</span> <em>Vire-se para&nbsp;Ele.</em></h2>
-      <p class="lede">Nem todo dia o caminho passa por uma igreja. Mas sempre há um sacrário perto de você. Erga o celular e a câmera mostra, <strong>na direção real</strong>, o sacrário dourado da igreja mais próxima, com a lamparina acesa. Quando você fica de frente para Ele, o telefone vibra e a visita começa ali mesmo, onde você está.</p>
+      <p class="eyebrow"><span class="new">NEW</span>Visit from Afar</p>
+      <h2 id="visit-title"><span>Jesus is 640 meters away.</span> <em>Turn toward Him.</em></h2>
+      <p class="lede">You may not pass a church every day, but there is always a tabernacle nearby. Raise your phone and the camera shows you, in its <strong>actual direction</strong>, the golden tabernacle of the nearest church, with its sanctuary lamp lit. When you face Him, your phone vibrates and the visit begins right where you are.</p>
       <ol class="steps">
-        <li><b>Erga o celular</b><span>O Serviam encontra as igrejas ao seu redor, num raio de 3&nbsp;km.</span></li>
-        <li><b>Gire até o dourado</b><span>Siga o sacrário na tela. De frente para ele, o telefone vibra.</span></li>
-        <li><b>Faça a visita</b><span>Uma oração, três minutos de silêncio e a norma marcada.</span></li>
+        <li><b>Raise your phone</b><span>Serviam finds churches within 3 km of where you are.</span></li>
+        <li><b>Turn toward the gold</b><span>Follow the tabernacle on the screen. Your phone vibrates when you face it.</span></li>
+        <li><b>Make your visit</b><span>Say a prayer, spend three minutes in silence, then mark the practice complete.</span></li>
       </ol>
-      <p class="fine"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.4 3.4 8.2 8 9 4.6-.8 8-4.6 8-9V6z"/></svg><span>No escritório, em casa à noite ou numa cidade desconhecida. A câmera e a localização só são usadas nesta tela e nada sai do seu telefone.</span></p>
+      <p class="fine"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.4 3.4 8.2 8 9 4.6-.8 8-4.6 8-9V6z"/></svg><span>At the office, at home at night, or in an unfamiliar city. The camera and location are used only on this screen, and nothing leaves your phone.</span></p>
     </div>
 
     <div class="visit-art" aria-hidden="true">
@@ -562,7 +597,7 @@ footer nav a:hover{color:var(--ink)}
               <!-- the tabernacle, held to the church by a thread -->
               <ellipse class="halo" cx="196" cy="320" rx="120" ry="120" fill="url(#glow)"/>
               <line x1="196" y1="378" x2="196" y2="536" stroke="url(#thread)" stroke-width="1.4"/>
-              
+
               <g>
                 <path fill="url(#gold)" d="M164 300h64v74h-64z"/>
                 <path fill="url(#gold)" d="M158 300l38-30 38 30z"/>
@@ -583,15 +618,15 @@ footer nav a:hover{color:var(--ink)}
           </svg>
           <div class="ring"></div>
           <div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="chip"><i></i>3 igrejas por perto</div>
+          <div class="chip"><i></i>3 churches nearby</div>
           <div class="panel">
-            <div class="state"><i></i>Voltado para o Santíssimo</div>
+            <div class="state"><i></i>Facing the Blessed Sacrament</div>
             <div class="row">
               <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div class="nm"><b>Paróquia São José</b><small>640 m · Missa hoje às 19:00</small></div>
+              <div class="nm"><b>Paróquia São José</b><small>640 m · Mass today at 7:00 p.m.</small></div>
               <span class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
-            <div class="go"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Fazer visita</div>
+            <div class="go"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Make a visit</div>
           </div>
           <div class="sbar" aria-hidden="true" style="color:#fff"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island"></div>
@@ -605,27 +640,27 @@ footer nav a:hover{color:var(--ink)}
 <section class="chapter" id="leituras">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">Leituras</p>
-      <h2>Tudo o que você lê na oração, numa estante só.</h2>
-      <p class="lede">A aba Leituras reúne o que alimenta a oração mental: duas meditações novas a cada dia, a Sagrada Escritura e as obras de São Josemaría, cada uma com a sua capa. Abra, leia, e o livro guarda o lugar.</p>
+      <p class="eyebrow">Readings</p>
+      <h2>Everything you read in prayer, on one shelf.</h2>
+      <p class="lede">The Readings tab brings together two new meditations each day, Sacred Scripture, and the works of Saint Josemaría, each with its own cover. Open a book and read; it will keep your place.</p>
       <ul class="points">
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Duas meditações por dia</b><span>Falar com Deus e a meditação do site do Opus Dei, prontas pela manhã.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>A Bíblia inteira, sem internet</b><span>Matos Soares, Douay-Rheims, Martini e a Vulgata Clementina, com busca e "Jo 3,16".</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Caminho, Sulco, Forja e mais</b><span>Oito obras de São Josemaría. Vá ao ponto pelo número ou peça um ao acaso.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Textos e áudios</b><span>Troque para Áudios e ouça meditações pregadas por sacerdotes.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Two meditations a day</b><span>In Conversation with God and the meditation from the Opus Dei website, ready in the morning.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>The whole Bible, offline</b><span>Matos Soares, Douay-Rheims, Martini, and the Clementine Vulgate, with search by word or reference, such as John 3:16.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>The Way, Furrow, The Forge, and more</b><span>Eight works by Saint Josemaría. Go to a numbered point or pick one at random.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Text and audio</b><span>Switch to Audio to listen to meditations preached by priests.</span></div></li>
       </ul>
     </div>
     <div class="art pair">
       <div class="phone back">
         <div class="screen">
-          <img src="img/screens/bible-light.webp" alt="O Evangelho de São João, capítulo 1, no leitor da Bíblia do Serviam" width="393" height="852" loading="lazy">
+          <img src="img/screens/bible-light.webp" alt="Chapter 1 of the Gospel of Saint John in Serviam&#x27;s Bible reader" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
       </div>
       <div class="phone front">
         <div class="screen">
-          <img src="img/screens/readings-light.webp" alt="Aba Leituras do Serviam: meditações do dia, Sagrada Escritura e as obras de São Josemaría em capas coloridas" width="393" height="852" loading="lazy">
+          <img src="img/screens/readings-light.webp" alt="Serviam&#x27;s Readings tab, showing the daily meditations, Sacred Scripture, and books by Saint Josemaría with colored covers" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
@@ -638,19 +673,19 @@ footer nav a:hover{color:var(--ink)}
 <section class="chapter flip" id="oracoes">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">Devocionário</p>
-      <h2>114 orações, na sua língua e na da Igreja.</h2>
-      <p class="lede">Das orações de todo dia aos hinos e às preces pelos falecidos, organizadas em doze categorias. Leia uma língua só ou duas lado a lado, com o latim ao alcance de um toque.</p>
+      <p class="eyebrow">Prayer Book</p>
+      <h2>114 prayers, in your language and the Church's.</h2>
+      <p class="lede">From everyday prayers to hymns and prayers for the dead, in twelve categories. Read in one language or in two side by side, with Latin a tap away.</p>
       <ul class="points">
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Lado a lado</b><span>Português e latim, ou qualquer par entre cinco idiomas, linha por linha.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>O ℣ e o ℟ no lugar certo</b><span>As orações dialogadas como num breviário, prontas para rezar em grupo.</span></div></li>
-        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Busca e favoritas</b><span>Encontre por uma palavra e guarde as que você reza sempre.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Side by side</b><span>Read English and Latin, or any pair of the five languages, line by line.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>℣ and ℟ in the right places</b><span>Versicles and responses are formatted as in a breviary, ready for group prayer.</span></div></li>
+        <li><svg width="22" height="22"><use href="#dot"/></svg><div><b>Search and favorites</b><span>Find a prayer by keyword and save the ones you pray regularly.</span></div></li>
       </ul>
     </div>
     <div class="art">
       <div class="phone">
         <div class="screen dark">
-          <img src="img/screens/prayer-dark.webp" alt="A oração ao Anjo da Guarda em português e em latim, lado a lado, no tema escuro" width="393" height="852" loading="lazy">
+          <img src="img/screens/prayer-dark.webp" alt="The Guardian Angel prayer in Portuguese and Latin, side by side in dark mode" width="393" height="852" loading="lazy">
           <div class="sbar" aria-hidden="true"><span>9:41</span><svg class="sicons" width="66" height="12" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M29 3.2a9 9 0 0 1 12 0l-1.3 1.4a7 7 0 0 0-9.4 0zM31.3 5.7a5.6 5.6 0 0 1 7.4 0L37.4 7a3.7 3.7 0 0 0-4.8 0zM35 11l-1.8-2a2.6 2.6 0 0 1 3.6 0z"/><rect x="45.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.3" y="2.8" width="12" height="6.4" rx="1.6"/><rect x="64.4" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></svg></div>
           <div class="island" aria-hidden="true"></div>
         </div>
@@ -663,54 +698,54 @@ footer nav a:hover{color:var(--ink)}
 <section class="more" aria-labelledby="more-title">
   <div class="wrap">
     <div class="more-head">
-      <div><p class="eyebrow">E mais</p><h2 id="more-title">Tudo o que acompanha o dia de quem reza.</h2></div>
-      <p class="lede">Cada detalhe foi pensado para tirar o telefone do caminho e deixar você com o que importa.</p>
+      <div><p class="eyebrow">And more</p><h2 id="more-title">For all the ways you pray throughout the day.</h2></div>
+      <p class="lede">Every detail was designed to get your phone out of the way so you can focus on what matters.</p>
     </div>
     <div class="bento">
       <div class="cell span2 via">
-        <img src="img/via-sacra.webp" alt="Jesus carrega a cruz, pintura de Gebhard Fugel" loading="lazy">
+        <img src="img/via-sacra.webp" alt="Jesus carrying the cross, painted by Gebhard Fugel" loading="lazy">
         <div>
-          <h3>Via Sacra</h3>
-          <p>As catorze estações em páginas que deslizam, com a meditação de São Josemaría e a série de pinturas de Gebhard Fugel.</p>
-          <p class="credit">Gebhard Fugel, 1921 · domínio público</p>
+          <h3>Stations of the Cross</h3>
+          <p>Swipe through all fourteen stations, with meditations by Saint Josemaría and paintings by Gebhard Fugel.</p>
+          <p class="credit">Gebhard Fugel, 1921 · public domain</p>
         </div>
       </div>
       <div class="cell span2">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <h3>Cronômetro de oração</h3>
-        <p>Meia hora de oração mental sem olhar o relógio. A contagem aparece na Dynamic Island e na tela de bloqueio, e um sino discreto avisa o fim.</p>
-        <div class="di"><i></i>24:58 <small>Oração</small></div>
+        <h3>Prayer timer</h3>
+        <p>Spend half an hour in mental prayer without watching the clock. The countdown stays on the Dynamic Island and lock screen, and a soft bell marks the end.</p>
+        <div class="di"><i></i>24:58 <small>Prayer</small></div>
       </div>
       <div class="cell">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Anotações com Face ID</h3>
-        <p>Propósitos, luzes da oração e o seu apostolado, abertos só por você.</p>
+        <h3>Notes protected by Face ID</h3>
+        <p>Your resolutions, insights from prayer, and apostolate are yours alone to open.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        <h3>Um ponto ao acaso</h3>
-        <p>Sem saber por onde começar a oração? Peça um ponto de Caminho, Sulco ou Forja.</p>
+        <h3>A point at random</h3>
+        <p>Not sure where to begin your prayer? Pick a point from The Way, Furrow, or The Forge.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        <h3>Salvos e grifos</h3>
-        <p>Marque pontos e grife frases na Bíblia, nos livros e nas meditações.</p>
+        <h3>Bookmarks and highlights</h3>
+        <p>Bookmark points and highlight passages in the Bible, books, and meditations.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Backup cifrado</h3>
-        <p>Leve tudo para um telefone novo num arquivo protegido por senha.</p>
+        <h3>Encrypted backup</h3>
+        <p>Move everything to a new phone in a password-protected file.</p>
       </div>
       <div class="cell span2">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Reze na sua língua, e em latim</h3>
-        <p>Interface e conteúdo em português do Brasil e de Portugal, inglês, espanhol e italiano. Leia duas línguas lado a lado, inclusive o latim.</p>
+        <h3>Pray in your language, and in Latin</h3>
+        <p>The interface and content are available in Brazilian and European Portuguese, English, Spanish, and Italian. Read in two languages side by side, including Latin.</p>
         <div class="langs"><span>Português</span><span>English</span><span>Español</span><span>Italiano</span><span>Latina</span></div>
       </div>
       <div class="cell span2">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        <h3>Papel de dia, noturno à noite</h3>
-        <p>Um tema claro com cor de papel e um escuro feito para a oração antes de dormir, com o texto no tamanho que os seus olhos pedem.</p>
+        <h3>Paper by day, dark mode by night</h3>
+        <p>A paper-colored light theme and a dark theme for prayer before bed, with text you can size to suit your eyes.</p>
       </div>
     </div>
   </div>
@@ -721,14 +756,14 @@ footer nav a:hover{color:var(--ink)}
   <span class="donkey" aria-hidden="true"></span>
   <div class="wrap">
     <div>
-      <p class="eyebrow">Privacidade</p>
-      <h2 id="privacy-title">O que você reza fica entre você e Deus.</h2>
-      <p class="lede">O Serviam não tem cadastro, não mostra anúncios e não rastreia você. O seu plano, as suas marcas e as suas anotações ficam guardados no seu telefone.</p>
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacy-title">What you pray stays between you and God.</h2>
+      <p class="lede">Serviam has no sign-up, shows no ads, and does not track you. Your plan, bookmarks, and notes stay on your phone.</p>
     </div>
     <div class="locks">
-      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>Sem conta, sem login</b><span>Abra e comece. Não pedimos e-mail nem nome.</span></div></div>
-      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Tudo no aparelho</b><span>Plano, orações e Bíblia funcionam sem internet.</span></div></div>
-      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Anotações trancadas</b><span>Face ID, digital ou o código do aparelho para abrir.</span></div></div>
+      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><b>No account or login</b><span>Open the app and begin. We do not ask for your name or email address.</span></div></div>
+      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>On your device</b><span>Your plan of life, prayers, and Bible work offline.</span></div></div>
+      <div class="lock"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Private notes</b><span>Unlock your notes with Face ID, a fingerprint, or your device passcode.</span></div></div>
     </div>
   </div>
 </section>
@@ -737,33 +772,33 @@ footer nav a:hover{color:var(--ink)}
 <section class="faq" id="perguntas" aria-labelledby="faq-title">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Perguntas</p>
-      <h2 id="faq-title">Antes de baixar.</h2>
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Before you download.</h2>
     </div>
     <div>
       <details open>
-        <summary>O Serviam é gratuito?</summary>
-        <p>Sim. O app é gratuito, sem anúncios e sem compras dentro dele.</p>
+        <summary>Is Serviam free?</summary>
+        <p>Yes. The app is free, with no ads or in-app purchases.</p>
       </details>
       <details>
-        <summary>Preciso de internet?</summary>
-        <p>Não para o essencial. O plano de vida, as orações, o Santo Terço e as quatro Bíblias ficam no aparelho. A meditação do dia, as leituras da Missa, os livros de São Josemaría e as Missas próximas usam a rede quando você os abre, e a meditação e a liturgia guardam a última cópia.</p>
+        <summary>Do I need internet access?</summary>
+        <p>Not for the essentials. The plan of life, prayers, Rosary, and four Bibles are stored on your device. The daily meditation, Mass readings, books by Saint Josemaría, and nearby Mass times use the internet when you open them. The app keeps the most recent meditation and readings.</p>
       </details>
       <details>
-        <summary>É um app oficial do Opus Dei?</summary>
-        <p>Não. O Serviam é um projeto independente, feito por um fiel que queria reunir num lugar só o que usa todos os dias. Os textos de São Josemaría vêm do escriva.org, e as meditações e cartas, das páginas públicas de opusdei.org e hablarcondios.org.</p>
+        <summary>Is this an official Opus Dei app?</summary>
+        <p>No. Serviam is an independent project by a Catholic who wanted to bring together the resources he uses each day. Saint Josemaría's texts come from escriva.org, and the meditations and letters come from the public pages of opusdei.org and hablarcondios.org.</p>
       </details>
       <details>
-        <summary>Funciona no iPhone e no Android?</summary>
-        <p>Sim. Está na App Store para iPhone e no Google Play para Android, com os mesmos recursos nas duas plataformas.</p>
+        <summary>Does it work on iPhone and Android?</summary>
+        <p>Yes. It is available on the App Store for iPhone and Google Play for Android, with the same features on both platforms.</p>
       </details>
       <details>
-        <summary>Posso escolher só algumas normas?</summary>
-        <p>Sim. Na primeira abertura você escolhe as normas que vive, e pode mudar quando quiser. Os lembretes são opcionais e você define hora e dias de cada um.</p>
+        <summary>Can I choose just a few practices?</summary>
+        <p>Yes. When you first open Serviam, choose the practices you follow. You can change them anytime. Reminders are optional, and you choose their times and days.</p>
       </details>
       <details>
-        <summary>E se eu trocar de telefone?</summary>
-        <p>Faça um backup no Perfil. É um arquivo cifrado com a sua senha, que você guarda onde preferir e restaura no aparelho novo.</p>
+        <summary>What if I get a new phone?</summary>
+        <p>Create a backup from Profile. Save the password-encrypted file wherever you like, then restore it on your new device.</p>
       </details>
     </div>
   </div>
@@ -773,22 +808,22 @@ footer nav a:hover{color:var(--ink)}
 <section class="cta" id="baixar" aria-labelledby="cta-title">
   <div class="wrap">
     <div class="cta-card">
-      <img src="img/icon-play-512.png" alt="Ícone do Serviam: um burrinho azul sobre fundo creme" width="132" height="132">
+      <img src="img/icon-play-512.png" alt="Serviam icon: a small blue donkey on a cream background" width="132" height="132">
       <div>
-        <h2 id="cta-title">Comece a volta de hoje.</h2>
-        <p class="lede">Baixe o Serviam e monte o seu plano de vida em menos de um minuto.</p>
+        <h2 id="cta-title">Begin today's round.</h2>
+        <p class="lede">Download Serviam and set up your plan of life in under a minute.</p>
         <div class="stores">
-          <a class="store as" href="https://apps.apple.com/app/id6836571411" target="_blank" rel="noopener" aria-label="Baixar na App Store">
+          <a class="store as" href="https://apps.apple.com/app/id6836571411" target="_blank" rel="noopener" aria-label="Download on the App Store">
             <svg width="27" height="27" aria-hidden="true"><use href="#apple"/></svg>
-            <span><small>Baixar na</small><b>App Store</b></span>
+            <span><small>Download on the</small><b>App Store</b></span>
           </a>
-          <a class="store gp" href="https://play.google.com/store/apps/details?id=com.arthurangeli.forja" target="_blank" rel="noopener" aria-label="Disponível no Google Play">
+          <a class="store gp" href="https://play.google.com/store/apps/details?id=com.arthurangeli.forja" target="_blank" rel="noopener" aria-label="Get it on Google Play">
             <svg width="26" height="26" aria-hidden="true"><use href="#play"/></svg>
-            <span><small>Disponível no</small><b>Google Play</b></span>
+            <span><small>Get it on</small><b>Google Play</b></span>
           </a>
         </div>
-        <p class="stores-note">Grátis no iPhone e no Android, sem conta e sem anúncios.</p>
-        <div class="qr" id="qr"><div class="code" id="qr-code"></div><div><b>Está no computador?</b>Aponte a câmera do celular para o código e baixe direto no telefone.</div></div>
+        <p class="stores-note">Free on iPhone and Android, with no account or ads.</p>
+        <div class="qr" id="qr"><div class="code" id="qr-code"></div><div><b>On a computer?</b>Point your phone's camera at the code to download directly on your phone.</div></div>
       </div>
     </div>
   </div>
@@ -800,12 +835,12 @@ footer nav a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <a class="brand" href="#inicio"><span class="donkey" aria-hidden="true"></span>Serviam</a>
-      <p>Serviam é um aplicativo independente e não é uma publicação oficial do Opus Dei. Textos de São Josemaría fornecidos por <a href="https://escriva.org" target="_blank" rel="noopener">escriva.org</a>. Pinturas em domínio público, via Wikimedia Commons. App Store é marca da Apple Inc. Google Play é marca da Google LLC.</p>
+      <p>Serviam is an independent app and not an official publication of Opus Dei. Texts by Saint Josemaría are provided by <a href="https://escriva.org" target="_blank" rel="noopener">escriva.org</a>. Public-domain paintings via Wikimedia Commons. App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC.</p>
     </div>
-    <nav aria-label="Rodapé">
-      <a href="#plano">Recursos</a>
-      <a href="#perguntas">Perguntas</a>
-      <a href="#baixar">Baixar</a>
+    <nav aria-label="Footer">
+      <a href="#plano">Features</a>
+      <a href="#perguntas">FAQ</a>
+      <a href="#baixar">Download</a>
     </nav>
   </div>
 </footer>
