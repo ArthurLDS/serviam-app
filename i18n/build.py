@@ -40,6 +40,16 @@ LANGUAGES = {
  'sv': ('sv/', 'Svenska', 'Språk'),
 }
 
+APPEARANCE = {
+ 'pt-BR': ('Aparência', 'Sistema', 'Claro', 'Escuro'),
+ 'pt-PT': ('Aparência', 'Sistema', 'Claro', 'Escuro'),
+ 'en': ('Appearance', 'System', 'Light', 'Dark'),
+ 'es': ('Apariencia', 'Sistema', 'Claro', 'Oscuro'),
+ 'it': ('Aspetto', 'Sistema', 'Chiaro', 'Scuro'),
+ 'la': ('Species', 'Systema', 'Clara', 'Obscura'),
+ 'sv': ('Utseende', 'System', 'Ljust', 'Mörkt'),
+}
+
 def translate(source, language):
  if language == 'pt-BR':
   return source
@@ -72,6 +82,7 @@ def page(source, language):
  links += [f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}">']
  if language == 'en':
   links += ['<script src="i18n/locale.js"></script>']
+ links += [f'<script src="{prefix}i18n/theme.js"></script>']
  content = content.replace('<style>', '\n'.join(links) + '\n<style>', 1)
  content = content.replace('</style>', '''/* The locale switcher remains visible when the desktop navigation is hidden. */
 .top .wrap{gap:clamp(8px,1.6vw,20px)}
@@ -84,7 +95,21 @@ def page(source, language):
 .lang-switch ul{position:absolute;right:0;top:100%;z-index:2;min-width:174px;margin:6px 0 0;padding:5px;list-style:none;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow)}
 .lang-switch a{display:block;padding:9px;border-radius:7px;text-decoration:none;white-space:nowrap}
 .lang-switch a:hover,.lang-switch a[aria-current="page"]{background:var(--accent-soft)}
-@media(max-width:1190px){.top .nav{display:none}}
+/* The embedded select gives a native, keyboard-accessible picker on desktop and mobile. */
+.theme-control{position:relative;display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:9px;color:var(--ink);cursor:pointer}
+.theme-control[hidden]{display:none}
+.theme-control:hover,.theme-control:focus-within{background:var(--accent-soft)}
+.theme-control:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.theme-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.theme-control .theme-moon{display:none}
+:root[data-theme="dark"] .theme-sun{display:none}
+:root[data-theme="dark"] .theme-moon{display:block}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .theme-sun{display:none}
+ :root:not([data-theme="light"]) .theme-moon{display:block}
+}
+@media(max-width:1250px){.top .nav{display:none}}
+@media(max-width:350px){.top .wrap .btn{display:none}}
 @media(max-width:400px){.top .btn{padding:8px 10px;font-size:12px}.top .brand{gap:6px;font-size:20px}.lang-switch summary{padding:7px}}
 </style>''')
  code = language.split('-')[0].upper()
@@ -100,7 +125,18 @@ def page(source, language):
       </ul>
     </details>
 '''
- content = content.replace('    <a class="btn" href="#baixar">', selector + '    <a class="btn" href="#baixar">',1)
+ appearance_label,system,light,dark = APPEARANCE[language]
+ theme = f'''    <label class="theme-control" hidden>
+      <svg class="theme-sun" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg class="theme-moon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg>
+      <select id="appearance" aria-label="{appearance_label}">
+        <option value="system">{system}</option>
+        <option value="light">{light}</option>
+        <option value="dark">{dark}</option>
+      </select>
+    </label>
+'''
+ content = content.replace('    <a class="btn" href="#baixar">', selector + theme + '    <a class="btn" href="#baixar">',1)
  return content
 
 def build():

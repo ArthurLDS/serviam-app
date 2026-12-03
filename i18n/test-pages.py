@@ -39,7 +39,9 @@ for locale,(folder,*_) in LANGUAGES.items():
  assert page.lang == locale
  assert page.alt_count == source.alt_count
  assert page.store_links == source.store_links
- assert page.ids == source.ids
+ assert page.ids == source.ids | {'appearance'}
+ assert all(f'<option value="{mode}">' in page.html for mode in ('system','light','dark'))
+ assert (path.parent / ('../' if folder else './') / 'i18n/theme.js').is_file()
  assert page.anchors.issubset(page.ids)
  assert page.languages.keys() == LANGUAGES.keys()
  for asset in page.assets | set(re.findall(r'url\(([^)]*img/[^)]*)\)', page.html)):
